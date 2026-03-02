@@ -2,7 +2,7 @@
 
 ## Projet
 
-Bot automatise qui surveille 35 flux RSS (blogs JDR, chaines YouTube, editeurs FR/EN) et pousse les nouveaux articles dans un salon Discord via webhook. Tourne sur GitHub Actions (cron horaire).
+Bot automatise qui surveille 36 flux RSS (blogs JDR, chaines YouTube, editeurs FR/EN) et pousse les nouveaux articles dans un salon Discord via webhook. Tourne sur GitHub Actions (cron horaire).
 
 - **Repo** : https://github.com/florentcollect/RSS-Discord-Bridge
 - **Origine** : fork de Gabryel666/RSS-Discord-Bridge (detache, aucune synchro upstream)
@@ -15,7 +15,7 @@ Bot automatise qui surveille 35 flux RSS (blogs JDR, chaines YouTube, editeurs F
 
 ```
 main.js                  Script principal (parsing RSS + envoi Discord + anti-doublons)
-feeds.json               Liste des 35 flux RSS (nom + URL)
+feeds.json               Liste des 36 flux RSS (nom + URL)
 last_posts.json          Memoire des articles deja envoyes (auto-gere, commite par le bot)
 .github/workflows/
   rss-check.yml          Workflow GitHub Actions (cron + concurrency + retry push)
@@ -86,10 +86,10 @@ Fichiers dans `discution_claude_web/` a appliquer sur le repo :
 2. **`main.js`** : version avec embeds Discord (`MessageBuilder`), `extractImage()`, `customFields` rss-parser
 3. **`rss-check.yml`** : nettoyage `node_modules/` et `package-lock.json` avant operations git
 
-## Flux RSS surveilles (35 flux)
+## Flux RSS surveilles (36 flux)
 
-### Communaute FR (9 blogs + 5 YouTube)
-Le Fix, Le Grog, PTGPTB, Radio Roliste, Geek Powa, Jeuxderole.com, Hugin & Munin, Guerre & plomb JDR, Le Cyberspace de Jerome Darmont, Geek Powa (Podcast), La Cellule, Roliskatonic, Ind100, SciFi-Universe (critiques + actualites)
+### Communaute FR (10 blogs + 5 YouTube)
+Le Fix, Le Grog, PTGPTB, Radio Roliste, Geek Powa, Jeuxderole.com, Hugin & Munin, Guerre & plomb JDR, Le Cyberspace de Jerome Darmont, Fletch and Friends, Geek Powa (Podcast), La Cellule, Roliskatonic, Ind100, SciFi-Universe (critiques + actualites)
 
 ### Editeurs internationaux (8 blogs)
 Free League Publishing, Kobold Press, Monte Cook Games, Evil Hat Productions, Pelgrane Press, Modiphius Entertainment, Agate Editions, Critical Role (Blog)
@@ -102,6 +102,10 @@ Dicebreaker, Geek Native
 
 ### YouTube FR (3 chaines)
 Au bazar d'Hectelyon, Caverne Du Roliste, Imagine ton aventure
+
+## Gotchas
+
+- **Push local souvent rejeté** : le workflow auto-commit `last_posts.json` fait avancer `origin/main`. Faire `git stash && git pull --rebase && git push && git stash pop` si des fichiers locaux non commités bloquent le rebase.
 
 ## Developpement local
 

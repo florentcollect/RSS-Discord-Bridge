@@ -106,5 +106,26 @@
   },
   "Fletch and Friends": {
     "url": "https://fletch-and-friends.fr/rss.xml"
+  },
+  "Le Point de Polgara": {
+    "url": "https://www.lepointdepolgara.fr/index.php/feed/"
+  },
+  "d100.fr": {
+    "url": "https://d100.fr/feed/"
+  },
+  "À la table de Feldo": {
+    "url": "https://www.feldo.fr/feed/"
+  },
+  "SCRiiiPT": {
+    "url": "https://scriiipt.com/feed/"
+  },
+  "Game of Roles (Podcast)": {
+    "url": "https://feeds.acast.com/public/shows/game-of-roles-magic"
+  },
+  "La Bonne Auberge": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY8XxCWoDsPwMQT2_P6gtKQ"
+  },
+  "Gus & Co (JDR)": {
+    "url": "https://gusandco.net/category/jeux-de-role/feed/"
   }
 }
