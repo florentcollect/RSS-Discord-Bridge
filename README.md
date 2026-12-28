@@ -13,9 +13,10 @@ Un script automatisé qui surveille des flux RSS et envoie les nouveaux articles
 
 ## ✨ Fonctionnalités
 
-- 📡 **38 flux RSS** surveillés (blogs JDR, chaînes YouTube, éditeurs)
-- 🔔 **Notifications Discord** automatiques pour les nouveaux articles
-- ⏰ **Vérification toutes les 30 minutes** via GitHub Actions
+- 📡 **43 flux RSS** surveillés (blogs JDR, chaînes YouTube, éditeurs)
+- 🔔 **Notifications Discord** automatiques pour tous les nouveaux articles
+- 🖼️ **Image d'en-tête de l'article en grand**, couleur et logo propres à chaque source
+- ⏰ **Vérification toutes les heures** via GitHub Actions (GitHub peut espacer les passages)
 - 🚫 **Anti-doublons** : ne publie jamais deux fois le même article
 - 🎲 **Focus JDR** : éditeurs FR/EN, podcasts, actualités rôlistes
 
@@ -54,7 +55,7 @@ Un script automatisé qui surveille des flux RSS et envoie les nouveaux articles
    - Aller dans Settings → Secrets and variables → Actions
    - Créer un secret `DISCORD_WEBHOOK` avec l'URL du webhook
 
-3. **C'est tout !** Le workflow s'exécute automatiquement toutes les 30 minutes.
+3. **C'est tout !** Le workflow s'exécute automatiquement toutes les heures.
 
 ## ⚙️ Configuration
 
@@ -62,7 +63,7 @@ Un script automatisé qui surveille des flux RSS et envoie les nouveaux articles
 Éditer `.github/workflows/rss-check.yml` :
 ```yaml
 schedule:
-  - cron: '*/30 * * * *'  # Toutes les 30 minutes
+  - cron: '17 * * * *'  # Toutes les heures, à la minute 17
 ```
 
 ### Ajouter un flux RSS
@@ -70,9 +71,19 @@ schedule:
 ```json
 {
   "Nom du flux": {
-    "url": "https://example.com/feed"
+    "url": "https://example.com/feed",
+    "logo": "https://example.com/logo.png",
+    "couleur": "#CE5545"
   }
 }
+```
+`logo` (PNG, JPEG ou WebP) et `couleur` sont facultatifs. Ajouter `"petitLogo": true` si le logo est trop petit pour servir d'avatar.
+
+### Tester sans rien publier
+```bash
+npm ci
+npm test
+npm run apercu   # affiche les messages qui seraient envoyés
 ```
 
 ### Ajouter une chaîne YouTube
@@ -94,6 +105,8 @@ Trouver le Channel ID et ajouter dans `feeds.json` :
 ├── feeds.json           # Liste des flux RSS
 ├── last_posts.json      # Mémoire des articles traités (auto-généré)
 ├── main.js              # Script principal
+├── lib/                 # Réseau, images, messages Discord, historique
+├── test/                # Tests automatiques
 └── package.json
 ```
 

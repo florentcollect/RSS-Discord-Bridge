@@ -2,7 +2,8 @@ name: RSS to Discord
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    # Minute décalée : GitHub retarde ou saute surtout les tâches prévues à l'heure pile
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -17,31 +18,26 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
+    - uses: actions/checkout@v7
 
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
-        node-version: '20'
+        node-version: '24'
 
     - name: Install dependencies
-      run: npm install rss-parser discord-webhook-node
+      run: npm ci
 
     - name: Run RSS checker
       run: node main.js
       env:
         DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
 
+    # Même après une erreur : les articles déjà publiés doivent rester mémorisés
     - name: Commit and push changes
+      if: always()
       run: |
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
-        
-        # Nettoyer les fichiers modifiés par npm install
-        # pour que git pull --rebase fonctionne proprement
-        git checkout -- node_modules/ 2>/dev/null || true
-        git checkout -- package-lock.json 2>/dev/null || true
         
         git add last_posts.json
         
@@ -59,9 +55,6 @@ jobs:
             exit 0
           fi
           echo "Push échoué (tentative $i/$MAX_RETRIES), pull et retry..."
-          # Nettoyer à nouveau avant le rebase
-          git checkout -- node_modules/ 2>/dev/null || true
-          git checkout -- package-lock.json 2>/dev/null || true
           git pull --rebase origin main
         done
         

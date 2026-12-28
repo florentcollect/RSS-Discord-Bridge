@@ -6,31 +6,35 @@ Bot automatise qui surveille 43 flux RSS (blogs JDR, chaines YouTube, podcasts, 
 
 - **Repo** : https://github.com/florentcollect/RSS-Discord-Bridge
 - **Origine** : fork de Gabryel666/RSS-Discord-Bridge (detache, aucune synchro upstream)
-- **Langage** : Node.js 20 (CommonJS, `require()`)
-- **Dependances** : `rss-parser`, `discord-webhook-node`, `axios` (declare mais non utilise)
+- **Langage** : Node.js 24 (CommonJS, `require()`)
+- **Dependances** : `rss-parser` (envoi Discord et telechargements via `fetch` natif)
 - **Hebergement** : GitHub Actions (pas de serveur, pas de base de donnees)
 - **Branche principale** : `main` (la branche locale `master` est obsolete)
 
 ## Architecture
 
 ```
-main.js                  Script principal (parsing RSS + envoi Discord + anti-doublons)
-feeds.json               Liste des 43 flux RSS (nom + URL)
+main.js                  Script principal (boucle sur les flux)
+lib/reseau.js            Telechargement (delai 15 s, en-tetes)
+lib/images.js            Choix de l'image (miniature YouTube HD, og:image, puis flux)
+lib/discord.js           Construction et envoi des messages
+lib/historique.js        Anti-doublons
+test/                    Tests (`npm test`)
+feeds.json               Liste des 43 flux RSS (url, logo, couleur, petitLogo)
 last_posts.json          Memoire des articles deja envoyes (auto-gere, commite par le bot)
 .github/workflows/
   rss-check.yml          Workflow GitHub Actions (cron + concurrency + retry push)
-package.json             Dependances npm (v1.3.0)
-discution_claude_web/    Fichiers mis a jour non encore pushes (embeds Discord, .gitignore)
+package.json             Dependances npm
 ```
 
 ## Fonctionnement
 
-1. Le cron declenche le workflow toutes les heures (`0 * * * *`)
+1. Le cron declenche le workflow toutes les heures (`17 * * * *`)
 2. `main.js` charge `feeds.json` et `last_posts.json`
-3. Pour chaque flux, parse le RSS avec un timeout de 15 secondes (`Promise.race`)
-4. Compare le dernier article avec l'historique (5 URLs memorisees par flux, format array)
-5. Si nouveau, envoie sur Discord + enregistre le lien dans l'historique
-6. Sauvegarde `last_posts.json` en fin de traitement (une seule ecriture)
+3. Pour chaque flux, telecharge le RSS avec un timeout de 15 secondes
+4. Compare les 20 articles les plus recents avec l'historique (60 URLs par flux, format `{ vus: [...] }`)
+5. Publie les nouveaux, du plus ancien au plus recent, 5 au maximum par flux et par passage (le surplus part au passage suivant). Un nouveau flux ne publie que son dernier article
+6. Sauvegarde `last_posts.json` apres chaque envoi
 7. Le workflow commit et push `last_posts.json` avec retry (3 tentatives + rebase)
 
 ## Conventions code
@@ -40,7 +44,7 @@ discution_claude_web/    Fichiers mis a jour non encore pushes (embeds Discord, 
 - **Nommage** : camelCase pour les fonctions, UPPER_SNAKE_CASE pour les constantes
 - **Erreurs** : try/catch par flux (un flux en erreur ne bloque pas les autres)
 - **Rate limiting** : 1500ms entre chaque envoi Discord
-- **Anti-doublons** : historique de 5 URLs par flux, migration auto ancien format (string -> array)
+- **Anti-doublons** : historique de 60 URLs par flux, migration auto de l'ancien format (array -> `{ vus }`)
 
 ## Variables d'environnement
 
@@ -50,10 +54,10 @@ discution_claude_web/    Fichiers mis a jour non encore pushes (embeds Discord, 
 
 ## Workflow GitHub Actions
 
-- **Cron** : `0 * * * *` (toutes les heures)
+- **Cron** : `17 * * * *` (toutes les heures ; en pratique GitHub espace les passages de 4 a 8 h, constate en decembre 2026)
 - **Concurrency** : `group: rss-check` (empeche les runs paralleles)
 - **Timeout** : 15 min sur le job
-- **Push** : retry 3x avec `git pull --rebase`, nettoyage node_modules avant rebase
+- **Push** : retry 3x avec `git pull --rebase`
 - **Declenchement manuel** : `workflow_dispatch` disponible
 
 ## Historique des problemes resolus
@@ -68,23 +72,12 @@ discution_claude_web/    Fichiers mis a jour non encore pushes (embeds Discord, 
 
 ### Pas de vignettes Discord
 - Cause : `webhook.send(string)` en texte brut
-- Fix : `MessageBuilder` (embeds) avec extraction d'image (enclosure, media:content, media:thumbnail, HTML)
-- **Status** : code pret dans `discution_claude_web/main.js`, pas encore pushe
+- Fix : embeds avec image (voir `lib/images.js`)
 
 ## Dette technique
 
-- **`node_modules/` dans le repo** : ~6 Mo inutiles. A supprimer du tracking (`git rm -r --cached`). Le `.gitignore` prevu empeche les nouveaux ajouts.
-- **`axios` dans package.json** : non utilise, vestige d'une ancienne version
 - **`release notes.md` obsolete** : decrit des fonctionnalites qui ne sont plus dans le code actuel
-- **Pas de tests** : `npm test` retourne une erreur. Un test de smoke serait utile.
 - **Branche locale `master` desynchronisee** : tout le travail recent est sur `origin/main`
-
-## Corrections en attente de push
-
-Fichiers dans `discution_claude_web/` a appliquer sur le repo :
-1. **`.gitignore`** : exclut `node_modules/`
-2. **`main.js`** : version avec embeds Discord (`MessageBuilder`), `extractImage()`, `customFields` rss-parser
-3. **`rss-check.yml`** : nettoyage `node_modules/` et `package-lock.json` avant operations git
 
 ## Flux RSS surveilles (43 flux)
 
@@ -112,6 +105,8 @@ Au bazar d'Hectelyon, Caverne Du Roliste, Imagine ton aventure
 ```bash
 git clone https://github.com/florentcollect/RSS-Discord-Bridge.git
 cd RSS-Discord-Bridge
-npm install
+npm ci
+npm test
+npm run apercu   # affiche les messages sans rien envoyer
 DISCORD_WEBHOOK="https://discord.com/api/webhooks/..." node main.js
 ```
