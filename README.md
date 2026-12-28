@@ -13,7 +13,7 @@ Un script automatisé qui surveille des flux RSS et envoie les nouveaux articles
 
 ## ✨ Fonctionnalités
 
-- 📡 **43 flux RSS** surveillés (blogs JDR, chaînes YouTube, éditeurs)
+- 📡 **44 flux RSS** surveillés (blogs JDR, chaînes YouTube, éditeurs)
 - 🔔 **Notifications Discord** automatiques pour tous les nouveaux articles
 - 🖼️ **Image d'en-tête de l'article en grand**, couleur et logo propres à chaque source
 - ⏰ **Vérification toutes les heures** via GitHub Actions (GitHub peut espacer les passages)
