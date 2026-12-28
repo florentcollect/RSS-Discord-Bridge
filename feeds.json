@@ -215,5 +215,10 @@
     "url": "https://gusandco.net/category/jeux-de-role/feed/",
     "logo": "https://www.google.com/s2/favicons?domain=gusandco.net&sz=128",
     "couleur": "#E3001A"
+  },
+  "Cannibal Halfling Gaming": {
+    "url": "https://cannibalhalflinggaming.com/feed/",
+    "logo": "https://cannibalhalflinggaming.com/wp-content/uploads/2017/06/cropped-layout.png?w=192",
+    "couleur": "#CDB45A"
   }
 }
