@@ -1,215 +1,95 @@
+const path = require('path');
 const RSSParser = require('rss-parser');
-const { Webhook, MessageBuilder } = require('discord-webhook-node');
-const fs = require('fs');
+const { telecharger, lireTexte, DELAI_MS } = require('./lib/reseau');
+const { trouverImage } = require('./lib/images');
+const { construireMessage, envoyer, pause, ErreurWebhook } = require('./lib/discord');
+const {
+  chargerHistorique, sauverHistorique, lireMemoire, memoriser, trierArticles
+} = require('./lib/historique');
 
-// Configuration
-const LAST_POSTS_FILE = 'last_posts.json';
-const MAX_HISTORY_PER_FEED = 5;
-const FEED_TIMEOUT_MS = 15000;
-const DISCORD_COLOR = '#5865F2';
+const FICHIER_HISTORIQUE = process.env.LAST_POSTS_FILE || path.join(__dirname, 'last_posts.json');
+const TAILLE_FLUX_MAX = 20e6;
+const PAUSE_ENTRE_ENVOIS_MS = 1500;
 
-// ============================================================
-// Gestion de l'historique (anti-doublons)
-// ============================================================
-
-function loadLastPosts() {
-  try {
-    if (!fs.existsSync(LAST_POSTS_FILE)) {
-      fs.writeFileSync(LAST_POSTS_FILE, '{}');
-      return {};
-    }
-    const data = JSON.parse(fs.readFileSync(LAST_POSTS_FILE, 'utf8'));
-    for (const [key, value] of Object.entries(data)) {
-      if (typeof value === 'string') {
-        data[key] = [value];
-      }
-    }
-    return data;
-  } catch (err) {
-    console.error('Erreur lecture last_posts.json:', err.message);
-    return {};
+const parser = new RSSParser({
+  customFields: {
+    item: ['media:group', 'media:thumbnail', 'media:content', 'content:encoded']
   }
+});
+
+async function lireFlux(url) {
+  const reponse = await telecharger(url);
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+  return parser.parseString(await lireTexte(reponse, TAILLE_FLUX_MAX));
 }
-
-function saveAllPosts(lastPosts) {
-  fs.writeFileSync(LAST_POSTS_FILE, JSON.stringify(lastPosts, null, 2));
-}
-
-function isAlreadyPosted(lastPosts, feedName, link) {
-  const history = lastPosts[feedName] || [];
-  return history.includes(link);
-}
-
-function recordPost(lastPosts, feedName, link) {
-  if (!lastPosts[feedName]) {
-    lastPosts[feedName] = [];
-  }
-  lastPosts[feedName].unshift(link);
-  if (lastPosts[feedName].length > MAX_HISTORY_PER_FEED) {
-    lastPosts[feedName] = lastPosts[feedName].slice(0, MAX_HISTORY_PER_FEED);
-  }
-}
-
-// ============================================================
-// Parsing RSS avec timeout
-// ============================================================
-
-function parseWithTimeout(parser, url, timeoutMs) {
-  return Promise.race([
-    parser.parseURL(url),
-    new Promise((_, reject) =>
-      setTimeout(() => reject(new Error(`Timeout après ${timeoutMs / 1000}s`)), timeoutMs)
-    )
-  ]);
-}
-
-// ============================================================
-// Extraction d'image depuis les items RSS
-// ============================================================
-
-function extractImage(item) {
-  // 1. Enclosure image (courant pour les blogs)
-  if (item.enclosure?.url && item.enclosure.type?.startsWith('image/')) {
-    return item.enclosure.url;
-  }
-
-  // 2. media:content ou media:thumbnail (courant pour YouTube)
-  if (item['media:group']?.['media:thumbnail']?.[0]?.$?.url) {
-    return item['media:group']['media:thumbnail'][0].$.url;
-  }
-  if (item['media:thumbnail']?.$?.url) {
-    return item['media:thumbnail'].$.url;
-  }
-  if (item['media:content']?.$?.url && item['media:content'].$.medium === 'image') {
-    return item['media:content'].$.url;
-  }
-
-  // 3. Première image dans le contenu HTML
-  const content = item['content:encoded'] || item.content || '';
-  const imgMatch = content.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (imgMatch) {
-    return imgMatch[1];
-  }
-
-  return null;
-}
-
-// ============================================================
-// Formatage Discord avec embed (vignettes + titre propre)
-// ============================================================
-
-function buildDiscordEmbed(feedName, item) {
-  const embed = new MessageBuilder()
-    .setTitle(item.title)
-    .setURL(item.link)
-    .setAuthor(feedName)
-    .setColor(DISCORD_COLOR)
-    .setTimestamp();
-
-  // Description courte si disponible
-  if (item.contentSnippet) {
-    const snippet = item.contentSnippet.substring(0, 200);
-    embed.setDescription(snippet + (item.contentSnippet.length > 200 ? '...' : ''));
-  }
-
-  // Image / vignette
-  const imageUrl = extractImage(item);
-  if (imageUrl) {
-    embed.setImage(imageUrl);
-  }
-
-  return embed;
-}
-
-// ============================================================
-// Main
-// ============================================================
 
 async function main() {
-  const startTime = Date.now();
-  console.log('=== Démarrage RSS Discord Bridge ===');
+  // --apercu : affiche les messages sans rien envoyer ni mémoriser.
+  const apercu = process.argv.includes('--apercu');
+  const debut = Date.now();
+  console.log(`=== Démarrage RSS Discord Bridge${apercu ? ' (aperçu)' : ''} ===`);
 
   const webhookUrl = process.env.DISCORD_WEBHOOK;
-  if (!webhookUrl) {
-    console.error('ERREUR: Variable DISCORD_WEBHOOK non définie!');
-    process.exit(1);
-  }
-  console.log('Webhook URL trouvée ✓');
-
-  let feeds;
-  try {
-    feeds = require('./feeds.json');
-    console.log(`${Object.keys(feeds).length} flux chargés ✓`);
-  } catch (err) {
-    console.error('ERREUR: Impossible de charger feeds.json:', err.message);
-    process.exit(1);
+  if (!webhookUrl && !apercu) {
+    throw new Error('Variable DISCORD_WEBHOOK non définie');
   }
 
-  const webhook = new Webhook(webhookUrl);
-  const parser = new RSSParser({
-    customFields: {
-      item: [
-        ['media:group', 'media:group'],
-        ['media:thumbnail', 'media:thumbnail'],
-        ['media:content', 'media:content'],
-        ['content:encoded', 'content:encoded']
-      ]
-    }
-  });
-  const lastPosts = loadLastPosts();
+  const feeds = Object.entries(require('./feeds.json'));
+  const historique = chargerHistorique(FICHIER_HISTORIQUE);
+  const sauver = () => { if (!apercu) sauverHistorique(FICHIER_HISTORIQUE, historique); };
 
-  let processed = 0;
-  let newPosts = 0;
-  let errors = 0;
-  let timeouts = 0;
+  let publies = 0;
+  let erreurs = 0;
 
-  for (const [name, config] of Object.entries(feeds)) {
-    processed++;
+  for (const [index, [nom, config]] of feeds.entries()) {
+    const prefixe = `[${index + 1}/${feeds.length}] ${nom}`;
     try {
-      console.log(`[${processed}/${Object.keys(feeds).length}] ${name}...`);
+      const flux = await lireFlux(config.url);
+      const { connus, ancienFormat } = lireMemoire(historique, nom);
+      const { aPublier, aMemoriser } = trierArticles(flux.items, connus, ancienFormat);
+      console.log(`${prefixe} : ${aPublier.length} nouveau(x)`);
 
-      const feed = await parseWithTimeout(parser, config.url, FEED_TIMEOUT_MS);
-      const lastItem = feed.items[0];
-
-      if (!lastItem?.link) {
-        console.log(`  -> Pas d'article trouvé`);
-        continue;
+      // Mémorisé avant l'envoi : si l'envoi échoue, seuls les articles
+      // réellement nouveaux restent à publier au passage suivant.
+      if (aMemoriser.length) {
+        memoriser(historique, nom, aMemoriser);
+        sauver();
       }
 
-      if (isAlreadyPosted(lastPosts, name, lastItem.link)) {
-        console.log(`  -> Déjà publié`);
-      } else {
-        console.log(`  -> NOUVEAU: ${lastItem.title.substring(0, 50)}...`);
-        const embed = buildDiscordEmbed(name, lastItem);
-        await webhook.send(embed);
-        recordPost(lastPosts, name, lastItem.link);
-        newPosts++;
-        await new Promise(resolve => setTimeout(resolve, 1500));
+      for (const item of aPublier) {
+        let message;
+        try {
+          message = construireMessage(nom, config, item, await trouverImage(item));
+        } catch (erreur) {
+          // Article malformé : l'ignorer pour ne pas bloquer le reste du flux.
+          console.error(`  -> IGNORÉ (${erreur.message}) : ${item.link}`);
+          memoriser(historique, nom, [item.link]);
+          sauver();
+          continue;
+        }
+        if (apercu) {
+          console.log(JSON.stringify(message));
+        } else {
+          const accepte = await envoyer(webhookUrl, message);
+          if (!accepte) console.error(`  -> REFUSÉ par Discord : ${item.link}`);
+          memoriser(historique, nom, [item.link]);
+          sauver();
+          await pause(PAUSE_ENTRE_ENVOIS_MS);
+        }
+        publies++;
       }
-    } catch (error) {
-      errors++;
-      if (error.message.includes('Timeout')) {
-        timeouts++;
-        console.error(`  -> TIMEOUT: ${name} n'a pas répondu en ${FEED_TIMEOUT_MS / 1000}s`);
-      } else {
-        console.error(`  -> ERREUR: ${error.message}`);
-      }
+    } catch (erreur) {
+      if (erreur instanceof ErreurWebhook) throw erreur;
+      erreurs++;
+      const detail = erreur.name === 'TimeoutError' ? `pas de réponse en ${DELAI_MS / 1000}s` : erreur.message;
+      console.error(`${prefixe} : ERREUR ${detail}`);
     }
   }
 
-  saveAllPosts(lastPosts);
-
-  const duration = ((Date.now() - startTime) / 1000).toFixed(1);
-  console.log('=== Terminé ===');
-  console.log(`Durée totale: ${duration}s`);
-  console.log(`Flux traités: ${processed}`);
-  console.log(`Nouveaux posts: ${newPosts}`);
-  console.log(`Erreurs: ${errors} (dont ${timeouts} timeouts)`);
+  console.log(`=== Terminé en ${((Date.now() - debut) / 1000).toFixed(1)}s : ${publies} article(s), ${erreurs} flux en erreur ===`);
 }
 
-main().then(() => {
-  process.exit(0);
-}).catch(err => {
-  console.error('ERREUR FATALE:', err);
+main().catch(erreur => {
+  console.error('ERREUR FATALE:', erreur.message);
   process.exit(1);
 });

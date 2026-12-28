@@ -1,110 +1,219 @@
 {
   "Le Fix": {
-    "url": "https://lefix.di6dent.fr/feed"
+    "url": "https://lefix.di6dent.fr/feed",
+    "logo": "https://lefix.di6dent.fr/wp-content/uploads/2016/09/cropped-picto_fix-1-192x192.png",
+    "couleur": "#A6DDF5"
   },
   "Le Grog": {
-    "url": "https://www.legrog.org/informations/syndication/accueil"
+    "url": "https://www.legrog.org/informations/syndication/accueil",
+    "logo": "https://www.google.com/s2/favicons?domain=www.legrog.org&sz=128",
+    "couleur": "#933F45"
   },
   "Le Cyberspace de Jérôme Darmont": {
-    "url": "http://darmont.free.fr/?feed=rss2"
+    "url": "http://darmont.free.fr/?feed=rss2",
+    "logo": "https://www.google.com/s2/favicons?domain=darmont.free.fr&sz=128",
+    "petitLogo": true,
+    "couleur": "#516CEF"
   },
   "Geek Powa": {
-    "url": "http://www.geek-powa.fr/feed/"
+    "url": "http://www.geek-powa.fr/feed/",
+    "logo": "https://yt3.googleusercontent.com/0Jv8MZDPw-qY-chCLt0lo-Mk_R5ZU4sQSOkDbjJAM_pVZa1DQ8angYKHMozuBXLIP-C3FrYKJg=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#CE5545"
   },
   "Radio Rôliste": {
-    "url": "http://www.radio-roliste.net/?feed=rss2"
+    "url": "http://www.radio-roliste.net/?feed=rss2",
+    "logo": "https://www.radio-roliste.net/wp-content/uploads/2024/05/cropped-cropped-LogoRR-900.jpg",
+    "couleur": "#EE8121"
   },
   "PTGPTB": {
-    "url": "http://ptgptb.fr/rss.xml"
+    "url": "http://ptgptb.fr/rss.xml",
+    "logo": "https://ptgptb.fr/sites/default/files/1000ec.jpg",
+    "couleur": "#D68A41"
   },
   "Jeuxderole.com": {
-    "url": "https://www.jeuxderole.com/feed/"
+    "url": "https://www.jeuxderole.com/feed/",
+    "logo": "https://www.jeuxderole.com/wp-content/uploads/2024/07/cropped-Jeuxderole.com@2x-4-192x192.png",
+    "couleur": "#F2F2F2"
   },
   "Hugin & Munin": {
-    "url": "http://hu-mu.blogspot.com/feeds/posts/default"
+    "url": "http://hu-mu.blogspot.com/feeds/posts/default",
+    "logo": "https://www.google.com/s2/favicons?domain=hu-mu.blogspot.com&sz=128",
+    "petitLogo": true,
+    "couleur": "#8A8F98"
   },
   "Guerre & plomb JDR": {
-    "url": "https://guerre-plomb.fr/feed/"
+    "url": "https://guerre-plomb.fr/feed/",
+    "couleur": "#3C83F6"
   },
   "Geek Powa (Podcast)": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJGoap50LL07tseuuCC6HAA"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJGoap50LL07tseuuCC6HAA",
+    "logo": "https://yt3.googleusercontent.com/0Jv8MZDPw-qY-chCLt0lo-Mk_R5ZU4sQSOkDbjJAM_pVZa1DQ8angYKHMozuBXLIP-C3FrYKJg=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#CE5545"
   },
   "La Cellule": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSZik8DTUb6idR2t9easRBQ"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSZik8DTUb6idR2t9easRBQ",
+    "logo": "https://yt3.googleusercontent.com/xFAug-o0AnrA6uvjlly5YwBInv8bv87IsHSKNU6WuHev4ybvwRqyqV4g7NXBE1VMSb2cmTMKiQ=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#886D53"
   },
   "Rôliskatonic": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCszAVJ6A5mt3eKFN1GIzzow"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCszAVJ6A5mt3eKFN1GIzzow",
+    "logo": "https://yt3.googleusercontent.com/0g-27yZRcO7mK1quf38hyVaSrwKiRwBmiyKn91zrjV_049aCa10z0z2lzCPEXGwSct1WybFxjg=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#A56D56"
   },
   "Ind100": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiNjrf7Xv8x0R9u4EI2pgWQ"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiNjrf7Xv8x0R9u4EI2pgWQ",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_m45l8Jflt3B_zjh5MaMHiypHBsBHof30h2jBdwvQNoZFg=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#356387"
   },
   "SciFi-Universe critiques": {
-    "url": "http://feeds.feedburner.com/SciFi-Universe-Critiques"
+    "url": "http://feeds.feedburner.com/SciFi-Universe-Critiques",
+    "logo": "https://www.google.com/s2/favicons?domain=www.scifi-universe.com&sz=128",
+    "petitLogo": true,
+    "couleur": "#DF8B41"
   },
   "SciFi-Universe actualités": {
-    "url": "http://feeds.feedburner.com/SciFi-Universe"
+    "url": "http://feeds.feedburner.com/SciFi-Universe",
+    "logo": "https://www.google.com/s2/favicons?domain=www.scifi-universe.com&sz=128",
+    "petitLogo": true,
+    "couleur": "#DF8B41"
   },
   "Matthew Colville": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkVdb9Yr8fc05_VbAVfskCA"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkVdb9Yr8fc05_VbAVfskCA",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lYmD4RqdJ1BOFe7llAYFgqNSJIYT0TLUN06ABE5vDeOA=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#FAD24A"
   },
   "Au bazar d'Hectelyon": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG0dvOdVXw_sHmb3w3RtJ2w"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG0dvOdVXw_sHmb3w3RtJ2w",
+    "logo": "https://yt3.googleusercontent.com/psOnz-ytYXEAGLXVtBkcZcqW5XNNSuZzGHYLwWxZgs2BJgzxF1oC8JBKWslxy4trkDaCrWbjFQ=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#1F8B77"
   },
   "Caverne Du Rôliste": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbOUtfPfrsqmlb1eOtCTfJA"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbOUtfPfrsqmlb1eOtCTfJA",
+    "logo": "https://yt3.googleusercontent.com/tol5Ft8G8J8Uq15sTmzhLTWbKEcUQ2VKc2t-_T25n-PNqIvdeQpV34PHX94CMsCk4cr_kpxw_90=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#C3BA3B"
   },
   "Chaosium": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdx6kNIZ4su6WiqLxcQSVfQ"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdx6kNIZ4su6WiqLxcQSVfQ",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nvn2o5hdnNh2cZZrARv-Nht-HRYmX5yVtnWxXVCW0Uv-0=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#D9D9D9"
   },
   "Ginny Di": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCe5KNXqT7970K8vkHb5BQ5Q"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCe5KNXqT7970K8vkHb5BQ5Q",
+    "logo": "https://yt3.googleusercontent.com/FWiqZKOL-RexrTz499MmFbnMzBIk3ZZ9H621nChMigor1OieaUKAgSUUXsBSkia0S-_1Wn74ig=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#367470"
   },
   "Dicebreaker": {
-    "url": "https://www.dicebreaker.com/feed"
+    "url": "https://www.dicebreaker.com/feed",
+    "logo": "https://www.dicebreaker.com/static/7151bbeca0bfc13548abe538a40084ea/icon/apple-touch-icon.png",
+    "couleur": "#58C0D4"
   },
   "Geek Native": {
-    "url": "https://www.geeknative.com/feed/"
+    "url": "https://www.geeknative.com/feed/",
+    "logo": "https://images-geeknative-com.exactdn.com/wp-content/uploads/2020/10/08131415/cropped-geek-native-huge.png?sharp=1&resize=192%2C192",
+    "couleur": "#D67E07"
   },
   "Critical Role": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpXBGqwsBkpvcYjsJBQ7LEQ"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpXBGqwsBkpvcYjsJBQ7LEQ",
+    "logo": "https://yt3.googleusercontent.com/JuraCCZ3j7nlMGwZQewBR2l4F45iRiX40yiawi2yRyrZOqn_rv28iGzzWg8zK_y9rVjmDz2S=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#663828"
   },
   "How to be a Great GM": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1F4eMw3W_rHBfxf9_m1hbw"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1F4eMw3W_rHBfxf9_m1hbw",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kG7rzUHkDcRp-IdrnmSrQ8kISfnrDHC35Mu7r3Hk_weW8=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#C0333F"
   },
   "Web DM": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7XFmdssWgaPzGyGbKk8GaQ"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7XFmdssWgaPzGyGbKk8GaQ",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mJoo2AKcSX-3mCaySqdloIJZOocDJu0Cs62XEgSJMEbSA=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#90673B"
   },
   "Free League Publishing": {
-    "url": "https://freeleaguepublishing.com/feed/"
+    "url": "https://freeleaguepublishing.com/feed/",
+    "logo": "https://freeleaguepublishing.com/wp-content/themes/fria-ligan/assets/images/apple-touch-icon.png",
+    "couleur": "#3A3A38"
   },
   "Critical Role (Blog)": {
-    "url": "https://critrole.com/feed/"
+    "url": "https://critrole.com/feed/",
+    "logo": "https://yt3.googleusercontent.com/JuraCCZ3j7nlMGwZQewBR2l4F45iRiX40yiawi2yRyrZOqn_rv28iGzzWg8zK_y9rVjmDz2S=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#663828"
   },
   "Kobold Press": {
-    "url": "https://koboldpress.com/feed/"
+    "url": "https://koboldpress.com/feed/",
+    "logo": "https://koboldpress.com/wp-content/uploads/2017/10/cropped-Kobold-Chieftain-192x192.jpg",
+    "couleur": "#734136"
   },
   "Monte Cook Games": {
-    "url": "https://www.montecookgames.com/feed/"
+    "url": "https://www.montecookgames.com/feed/",
+    "logo": "https://www.montecookgames.com/wp-content/uploads/2015/11/cropped-sitefavicon-192x192.png",
+    "couleur": "#B7202E"
   },
   "Evil Hat Productions": {
-    "url": "https://evilhat.com/feed/"
+    "url": "https://evilhat.com/feed/",
+    "logo": "https://evilhat.com/wp-content/uploads/2021/11/cropped-favicon-192x192.png",
+    "couleur": "#D21F22"
   },
   "Pelgrane Press": {
-    "url": "https://pelgranepress.com/feed/"
+    "url": "https://pelgranepress.com/feed/",
+    "logo": "https://pelgranepress.com/wp-content/uploads/2017/04/cropped-PelgranPress-Symbol-RED-rgb-512x512-192x192.png",
+    "couleur": "#800326"
   },
   "Modiphius Entertainment": {
-    "url": "https://www.modiphius.net/blogs/news.atom"
+    "url": "https://www.modiphius.net/blogs/news.atom",
+    "logo": "https://modiphius.net/cdn/shop/files/Mod-Favicon.png",
+    "couleur": "#2D3091"
   },
   "Agate Éditions": {
-    "url": "https://agate-rpg.blogspot.com/feeds/posts/default"
+    "url": "https://agate-rpg.blogspot.com/feeds/posts/default",
+    "logo": "https://www.google.com/s2/favicons?domain=agate-rpg.blogspot.com&sz=128",
+    "petitLogo": true,
+    "couleur": "#3E6625"
   },
   "Roll For Combat": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU4p5Dgq5G8cA2OMU1SLpXw"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU4p5Dgq5G8cA2OMU1SLpXw",
+    "logo": "https://yt3.googleusercontent.com/hhPnPPb5SdN5ZrfpF0zLamuhxl1_yWY10OVRpxRb3p7WQwHdDfDh-gleMMhKdoty7FIjzySgoIE=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#805D33"
   },
   "Imagine ton aventure": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrm0_QmHbrNx4SJl0YNaRmg"
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrm0_QmHbrNx4SJl0YNaRmg",
+    "logo": "https://yt3.googleusercontent.com/xd1W8wEVs_atgibKzWPtow4LfYKawknb8dbPcdnYhFAlw7nusNdGIllHNxXxYgGML_bjT85E=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#7ED58C"
   },
   "Fletch and Friends": {
-    "url": "https://fletch-and-friends.fr/rss.xml"
+    "url": "https://fletch-and-friends.fr/rss.xml",
+    "logo": "https://fletch-and-friends.fr/apple-touch-icon.png",
+    "couleur": "#8B6A3E"
+  },
+  "Le Point de Polgara": {
+    "url": "https://www.lepointdepolgara.fr/index.php/feed/",
+    "logo": "https://www.lepointdepolgara.fr/wp-content/uploads/2023/08/cropped-POLGARA-Avatar-fond-turquoise-192x192.png",
+    "couleur": "#09A7B5"
+  },
+  "d100.fr": {
+    "url": "https://d100.fr/feed/",
+    "logo": "https://www.google.com/s2/favicons?domain=d100.fr&sz=128",
+    "couleur": "#9A9A9A"
+  },
+  "À la table de Feldo": {
+    "url": "https://www.feldo.fr/feed/"
+  },
+  "SCRiiiPT": {
+    "url": "https://scriiipt.com/feed/",
+    "logo": "https://scriiipt.com/wp-content/uploads/2024/07/cropped-logo-chat-scriiipt-3-4-3-192x192.png",
+    "couleur": "#FD1010"
+  },
+  "Game of Roles (Podcast)": {
+    "url": "https://feeds.acast.com/public/shows/game-of-roles-magic",
+    "logo": "https://assets.pippa.io/shows/6166ad1886d7b1b75b20b554/1661355026780-522e3b8b0074b246183e773ff753243e.jpeg",
+    "couleur": "#7A8288"
+  },
+  "La Bonne Auberge": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY8XxCWoDsPwMQT2_P6gtKQ",
+    "logo": "https://yt3.googleusercontent.com/GWv2U1jw4n2Cse3J_O6SZAZqExswPy_35R-5IHFJ0W50vqCU3-ZcEyOej3gDI453LJYvOUYX=s900-c-k-c0x00ffffff-no-rj",
+    "couleur": "#816B50"
+  },
+  "Gus & Co (JDR)": {
+    "url": "https://gusandco.net/category/jeux-de-role/feed/",
+    "logo": "https://www.google.com/s2/favicons?domain=gusandco.net&sz=128",
+    "couleur": "#E3001A"
   }
 }
