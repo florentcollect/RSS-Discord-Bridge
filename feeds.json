@@ -102,11 +102,6 @@
     "logo": "https://yt3.googleusercontent.com/FWiqZKOL-RexrTz499MmFbnMzBIk3ZZ9H621nChMigor1OieaUKAgSUUXsBSkia0S-_1Wn74ig=s900-c-k-c0x00ffffff-no-rj",
     "couleur": "#367470"
   },
-  "Dicebreaker": {
-    "url": "https://www.dicebreaker.com/feed",
-    "logo": "https://www.dicebreaker.com/static/7151bbeca0bfc13548abe538a40084ea/icon/apple-touch-icon.png",
-    "couleur": "#58C0D4"
-  },
   "Geek Native": {
     "url": "https://www.geeknative.com/feed/",
     "logo": "https://images-geeknative-com.exactdn.com/wp-content/uploads/2020/10/08131415/cropped-geek-native-huge.png?sharp=1&resize=192%2C192",
@@ -121,11 +116,6 @@
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1F4eMw3W_rHBfxf9_m1hbw",
     "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kG7rzUHkDcRp-IdrnmSrQ8kISfnrDHC35Mu7r3Hk_weW8=s900-c-k-c0x00ffffff-no-rj",
     "couleur": "#C0333F"
-  },
-  "Web DM": {
-    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7XFmdssWgaPzGyGbKk8GaQ",
-    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mJoo2AKcSX-3mCaySqdloIJZOocDJu0Cs62XEgSJMEbSA=s900-c-k-c0x00ffffff-no-rj",
-    "couleur": "#90673B"
   },
   "Free League Publishing": {
     "url": "https://freeleaguepublishing.com/feed/",
