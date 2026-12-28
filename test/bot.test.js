@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { trierArticles, lireMemoire, memoriser, chargerHistorique } = require('../lib/historique');
-const { imageDuFlux, imageOpenGraph, idYoutube } = require('../lib/images');
+const { imageDuFlux, imageOpenGraph, idYoutube, decoderEntites } = require('../lib/images');
+const { adressePublique, telechargerPublic, lireTexte } = require('../lib/reseau');
 const { construireMessage, envoyer, ErreurWebhook } = require('../lib/discord');
 
 const jour = n => new Date(Date.UTC(2026, 0, n)).toISOString();
@@ -99,6 +100,23 @@ test('envoi : limite de débit, image refusée, webhook supprimé', async t => {
 
   reponses.push([404, {}]);
   await assert.rejects(envoyer(url, message), ErreurWebhook);
+});
+
+test('adresses locales refusées, entités invalides et réponses énormes sans effet', async () => {
+  for (const ip of ['127.0.0.1', '10.1.2.3', '192.168.1.1', '169.254.169.254', '::1', 'fe80::1', 'fd00::1', '::ffff:127.0.0.1', '2002:7f00:1::']) {
+    assert.strictEqual(adressePublique(ip), false, ip);
+  }
+  for (const ip of ['140.82.121.4', '2606:4700::6810:84e5', '2001:41d0:301::21']) assert.strictEqual(adressePublique(ip), true, ip);
+  for (const url of ['http://localhost/', 'http://[::1]/', 'http://2130706433/', 'file:///etc/passwd']) {
+    await assert.rejects(telechargerPublic(url), /refusé/, url);
+  }
+  assert.strictEqual(decoderEntites('&#x110000; &#99999999; &#233;'), '&#x110000; &#99999999; é');
+  await assert.rejects(lireTexte(new Response('x'.repeat(50)), 10), /volumineuse/);
+  assert.strictEqual(await lireTexte(new Response('x'.repeat(50)), 10, { tronquer: true }), 'x'.repeat(10));
+  const debut = Date.now();
+  imageOpenGraph('<meta '.repeat(150000), 'https://a/');
+  construireMessage('X', {}, { title: '<'.repeat(1e6), link: 'https://a/' });
+  assert.ok(Date.now() - debut < 2000);
 });
 
 test('feeds.json : adresses et couleurs valides', () => {

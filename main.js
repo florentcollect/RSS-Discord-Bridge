@@ -1,6 +1,6 @@
 const path = require('path');
 const RSSParser = require('rss-parser');
-const { telecharger, DELAI_MS } = require('./lib/reseau');
+const { telecharger, lireTexte, DELAI_MS } = require('./lib/reseau');
 const { trouverImage } = require('./lib/images');
 const { construireMessage, envoyer, pause, ErreurWebhook } = require('./lib/discord');
 const {
@@ -8,6 +8,7 @@ const {
 } = require('./lib/historique');
 
 const FICHIER_HISTORIQUE = process.env.LAST_POSTS_FILE || path.join(__dirname, 'last_posts.json');
+const TAILLE_FLUX_MAX = 20e6;
 const PAUSE_ENTRE_ENVOIS_MS = 1500;
 
 const parser = new RSSParser({
@@ -19,7 +20,7 @@ const parser = new RSSParser({
 async function lireFlux(url) {
   const reponse = await telecharger(url);
   if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
-  return parser.parseString(await reponse.text());
+  return parser.parseString(await lireTexte(reponse, TAILLE_FLUX_MAX));
 }
 
 async function main() {
@@ -56,7 +57,16 @@ async function main() {
       }
 
       for (const item of aPublier) {
-        const message = construireMessage(nom, config, item, await trouverImage(item));
+        let message;
+        try {
+          message = construireMessage(nom, config, item, await trouverImage(item));
+        } catch (erreur) {
+          // Article malformé : l'ignorer pour ne pas bloquer le reste du flux.
+          console.error(`  -> IGNORÉ (${erreur.message}) : ${item.link}`);
+          memoriser(historique, nom, [item.link]);
+          sauver();
+          continue;
+        }
         if (apercu) {
           console.log(JSON.stringify(message));
         } else {
